@@ -87,7 +87,7 @@ def generate_cloud_layer(image=None, size=None,
         return cloud_img
 
 if __name__ == '__main__':
-    dir_name = 'workdir_tmp/cloud_tmp'
+    dir_name = '../data_project/data/workdir_tmp/cloud_tmp'
     # 创造一个黑底空图像,类似于读取image = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     image = np.zeros((4000, 4000, 3), dtype=np.uint8)
     image[:] = (0, 0, 0)  # 黑色
@@ -113,13 +113,13 @@ if __name__ == '__main__':
     # cv2.imwrite(os.path.join(dir_name, 'Augmented_image3.png'), Augmented_image3)
 
     for i in tqdm(range(10)):
-        s, e = 1, 10
+        s, e = 0.1, 0.9
         tl = np.arange(s, e, (e-s)/10)
         # 生成等差数列
 
         print(tl)
-        aug = iaa.CloudLayer(intensity_mean=255, intensity_freq_exponent=-2.5, intensity_coarse_scale=tl[i], alpha_min=0, alpha_multiplier=0.4,
-                          alpha_size_px_max=200, alpha_freq_exponent=-3.0, sparsity=2, density_multiplier=1.0, seed=None, name=None,
+        aug = iaa.CloudLayer(intensity_mean=255, intensity_freq_exponent=-1.5, intensity_coarse_scale=2, alpha_min=0.05, alpha_multiplier=0.7,
+                          alpha_size_px_max=500, alpha_freq_exponent=-3.0, sparsity=2, density_multiplier=1.0, seed=None, name=None,
                           random_state="deprecated", deterministic="deprecated")
         # aug = iaa.Clouds()
         Augmented_image = aug(image=image)
